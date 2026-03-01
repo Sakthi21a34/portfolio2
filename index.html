@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sakthivel S - Full Stack Developer & Founder of Codearcade. Specializing in React.js, Node.js, and modern web applications.">
+    <meta name="keywords"
+        content="Full Stack Developer, React.js, Node.js, Web Development, Codearcade, Chennai Developer">
+    <meta name="author" content="Sakthivel S">
+    <title>Sakthivel S | Full Stack Developer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, orderBy, query, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCsjxNH635wAGTvtpQHa_2OwX9VUnnrQfI",
+            authDomain: "portfolio-e8813.firebaseapp.com",
+            projectId: "portfolio-e8813",
+            storageBucket: "portfolio-e8813.firebasestorage.app",
+            messagingSenderId: "316441822058",
+            appId: "1:316441822058:web:353e617e1ccb3636d2db13"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Export to window so script.js can use it
+        window.firebaseDB = db;
+        window.firebaseUtils = { collection, addDoc, getDocs, orderBy, query, serverTimestamp };
+    </script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-text">Sakthivel<span class="accent">.</span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#certifications" class="nav-link">Certificates</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-code"></i>
+                    <span>Available for Opportunities</span>
+                </div>
+                <h1 class="hero-title">
+                    Hi, I'm <span class="gradient-text">Sakthivel</span>
+                </h1>
+                <h2 class="hero-subtitle">Full Stack Developer</h2>
+                <p class="hero-description">
+                    Building scalable web applications with modern technologies.
+                    Passionate about creating intuitive user experiences and robust backend systems.
+                </p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">
+                        <span>View My Work</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <span>Get In Touch</span>
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+                <div class="hero-social">
+                    <a href="https://github.com/Sakthi21a34" target="_blank" class="social-link" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:sakthivel21a34@gmail.com" class="social-link" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:+917418790328" class="social-link" aria-label="Phone">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="code-window">
+                    <div class="window-header">
+                        <div class="control red"></div>
+                        <div class="control yellow"></div>
+                        <div class="control green"></div>
+                        <div class="window-title">portfolio.js</div>
+                    </div>
+                    <div class="code-content">
+                        <pre><code><span class="k">const</span> <span class="v">developer</span> = {
+    <span class="p">name</span>: <span class="s">'Sakthivel'</span>,
+    <span class="p">role</span>: <span class="s">'Full Stack'</span>
+};
+
+<span class="k">function</span> <span class="f">build</span>() {
+    <span class="k">return</span> <span class="s">'🚀 Excellence'</span>;
+}</code></pre>
+                    </div>
+                </div>
+                <div class="floating-tech">
+                    <i class="fab fa-react tech-orb tech-1"></i>
+                    <i class="fab fa-js-square tech-orb tech-2"></i>
+                    <i class="fab fa-node-js tech-orb tech-3"></i>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <p>Scroll Down</p>
+            </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Get To Know Me</span>
+                <h2 class="section-title">About Me</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 class="about-heading">Full Stack Developer with a Passion for Innovation</h3>
+                    <p class="about-description">
+                        I'm a Full Stack Developer with hands-on experience in building responsive web applications
+                        and interactive systems. With a strong foundation in both frontend and backend technologies,
+                        I specialize in creating scalable, real-world solutions.
+                    </p>
+                    <p class="about-description">
+                        As the founder of <a href="https://code-arcade.github.io/CA/" target="_blank"
+                            class="gradient-text link-inline">Codearcade</a>, I'm building a development
+                        initiative focused on delivering practical web solutions, academic projects, and real-time
+                        applications for small businesses. I'm passionate about modern JavaScript frameworks, APIs,
+                        and application architecture.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h4 class="stat-number">10+</h4>
+                            <p class="stat-label">Projects Completed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 class="stat-number">1+</h4>
+                            <p class="stat-label">Years Experience</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4 class="stat-number">100%</h4>
+                            <p class="stat-label">Client Satisfaction</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="about-card">
+                        <div class="card-glow"></div>
+                        <div class="card-content">
+                            <div class="education-info">
+                                <i class="fas fa-graduation-cap"></i>
+                                <div>
+                                    <h4>B.Sc. Computer Science</h4>
+                                    <p>C. Abdul Hakeem College</p>
+                                    <p class="year">2021 - 2024 | 80%</p>
+                                </div>
+                            </div>
+                            <div class="location-info">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>Based in Chennai, India</h4>
+                                    <p>Open to Remote & Hybrid Opportunities</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Career Journey</span>
+                <h2 class="section-title">Work Experience</h2>
+            </div>
+            <div class="experience-content">
+                <div class="timeline">
+                    <!-- Experience Item 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div>
+                                    <h3 class="timeline-title">Project Trainee</h3>
+                                    <h4 class="timeline-company">Smount Tech Pvt Ltd</h4>
+                                </div>
+                                <span class="timeline-date">Aug 2024 - Mar 2025</span>
+                            </div>
+                            <p class="timeline-location">
+                                <i class="fas fa-map-marker-alt"></i> Arcot
+                            </p>
+                            <ul class="timeline-description">
+                                <li>Designed and developed intuitive user interfaces for web applications</li>
+                                <li>Implemented core application features following project requirements</li>
+                                <li>Assisted in project planning and task execution to ensure timely delivery</li>
+                                <li>Collaborated with cross-functional teams to build secure and scalable solutions</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Founder Item -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-header">
+                                <div>
+                                    <h3 class="timeline-title">Founder</h3>
+                                    <h4 class="timeline-company gradient-text"><a
+                                            href="https://code-arcade.github.io/CA/" target="_blank">Codearcade</a></h4>
+                                </div>
+                                <span class="timeline-date">Present</span>
+                            </div>
+                            <ul class="timeline-description">
+                                <li>Founded a development initiative focused on practical web solutions</li>
+                                <li>Delivering academic projects and real-time applications for small businesses</li>
+                                <li>Building a collaborative developer team and scalable product offerings</li>
+                                <li>Managing end-to-end project development and client relationships</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Portfolio</span>
+                <h2 class="section-title">Featured Projects</h2>
+            </div>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="project images/web .jpeg" alt="Schedule Management System" id="project1Image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" aria-label="View Project">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag">React.js</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Bootstrap</span>
+                        </div>
+                        <h3 class="project-title">Web-based Schedule Management System</h3>
+                        <p class="project-description">
+                            Developed a responsive scheduling system for workforce management with a user-friendly
+                            interface to manage employee availability and schedules, improving operational efficiency.
+                        </p>
+                        <div class="project-footer">
+                            <span class="project-date">
+                                <i class="far fa-calendar"></i> Dec 2024 - Jan 2025
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="project images/ai website builder.jpeg" alt="AI Website Builder" id="project2Image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" aria-label="View Project">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Gemini API</span>
+                            <span class="tag">Grok API</span>
+                        </div>
+                        <h3 class="project-title">AI Website Builder & Reviewer</h3>
+                        <p class="project-description">
+                            AI-powered platform to generate, review, and enhance websites. Integrated Gemini and Grok
+                            APIs for intelligent suggestions with live preview, code tabs, and export functionality.
+                        </p>
+                        <div class="project-footer">
+                            <span class="project-date">
+                                <i class="far fa-calendar"></i> 2024
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="project images/HUNTY AI.jpeg" alt="Hunty AI Chatbot" id="project3Image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="#" class="project-link" aria-label="View Project">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag">Kotlin</span>
+                            <span class="tag">Android</span>
+                            <span class="tag">Groq API</span>
+                        </div>
+                        <h3 class="project-title">Hunty AI – Android Chatbot</h3>
+                        <p class="project-description">
+                            Developed an Android chatbot with a custom personality system and hidden memory handling
+                            for contextual responses. Designed splash screen and UI interactions.
+                        </p>
+                        <div class="project-footer">
+                            <span class="project-date">
+                                <i class="far fa-calendar"></i> 2024
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Technical Expertise</span>
+                <h2 class="section-title">Skills & Technologies</h2>
+            </div>
+            <div class="skills-content">
+                <!-- Programming Languages -->
+                <div class="skill-category">
+                    <h3 class="category-title">
+                        <i class="fas fa-code"></i>
+                        Programming Languages
+                    </h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-js"></i>
+                            </div>
+                            <span class="skill-name">JavaScript</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-html5"></i>
+                            </div>
+                            <span class="skill-name">HTML5</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-css3-alt"></i>
+                            </div>
+                            <span class="skill-name">CSS3</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <span class="skill-name">SQL</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-android"></i>
+                            </div>
+                            <span class="skill-name">Kotlin</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Technologies -->
+                <div class="skill-category">
+                    <h3 class="category-title">
+                        <i class="fas fa-laptop-code"></i>
+                        Web Technologies
+                    </h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-react"></i>
+                            </div>
+                            <span class="skill-name">React.js</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-node"></i>
+                            </div>
+                            <span class="skill-name">Node.js</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-bootstrap"></i>
+                            </div>
+                            <span class="skill-name">Bootstrap</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Databases -->
+                <div class="skill-category">
+                    <h3 class="category-title">
+                        <i class="fas fa-server"></i>
+                        Databases
+                    </h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <span class="skill-name">MySQL</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <span class="skill-name">SQL Server</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & Platforms -->
+                <div class="skill-category">
+                    <h3 class="category-title">
+                        <i class="fas fa-tools"></i>
+                        Tools & Platforms
+                    </h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <span class="skill-name">VS Code</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-android"></i>
+                            </div>
+                            <span class="skill-name">Android Studio</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <span class="skill-name">GitHub</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Achievements</span>
+                <h2 class="section-title">Professional Certifications</h2>
+            </div>
+
+            <div class="certifications-grid">
+
+                <!-- Certificate 1: Android App Development -->
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fab fa-android"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3 class="cert-title">Android App Development</h3>
+                        <p class="cert-organization">Professional Certification</p>
+                        <a href="certificates/Android App Development.pdf" class="cert-link view-cert">
+                            <span>View Certificate</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Certificate 2: Java Full Stack -->
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3 class="cert-title">Java Full Stack Development</h3>
+                        <p class="cert-organization">Professional Certification</p>
+                        <a href="certificates/Java Full Stack Development.pdf" class="cert-link view-cert">
+                            <span>View Certificate</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Certificate 3: AI -->
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3 class="cert-title">Artificial Intelligence</h3>
+                        <p class="cert-organization">Certificate of Achievement</p>
+                        <a href="certificates/artificial-intelligence_certificate_of_achievement_viq4t0j.pdf"
+                            class="cert-link view-cert">
+                            <span>View Certificate</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Certificate 4: Digital Marketing -->
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3 class="cert-title">Digital Marketing</h3>
+                        <p class="cert-organization">Google Digital Unlocked</p>
+                        <a href="certificates/digitalunlocked_certificate for Digital Marketing.pdf"
+                            class="cert-link view-cert">
+                            <span>View Certificate</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Certificate 5: Python -->
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3 class="cert-title">Python Programming</h3>
+                        <p class="cert-organization">GUVI Certification</p>
+                        <a href="certificates/python Guvi certificate.jpeg" class="cert-link view-cert">
+                            <span>View Certificate</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Certificate 6: Internship & Job Prep -->
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="cert-content">
+                        <h3 class="cert-title">Internship & Job Preparation</h3>
+                        <p class="cert-organization">Training Certificate of Completion</p>
+                        <a href="certificates/Internship & Job Preparation Training - Certificate of Completion.pdf"
+                            class="cert-link view-cert">
+                            <span>View Certificate</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Let's Work Together</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3 class="contact-heading">Ready to start your next project?</h3>
+                    <p class="contact-description">
+                        I'm always open to discussing new projects, creative ideas, or opportunities to be part of your
+                        visions.
+                    </p>
+                    <div class="contact-methods">
+                        <a href="mailto:sakthivel21a34@gmail.com" class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="method-info">
+                                <h4>Email</h4>
+                                <p>sakthivel21a34@gmail.com</p>
+                            </div>
+                        </a>
+                        <a href="tel:+917418790328" class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="method-info">
+                                <h4>Phone</h4>
+                                <p>+91 74187 90328</p>
+                            </div>
+                        </a>
+                        <a href="https://github.com/Sakthi21a34" target="_blank" class="contact-method">
+                            <div class="method-icon">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div class="method-info">
+                                <h4>GitHub</h4>
+                                <p>@Sakthi21a34</p>
+                            </div>
+                        </a>
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="method-info">
+                                <h4>Location</h4>
+                                <p>Chennai, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3 class="logo-text">Sakthivel<span class="accent">.</span></h3>
+                    <p>Full Stack Developer & Founder of <a href="https://code-arcade.github.io/CA/" target="_blank"
+                            class="accent">Codearcade</a></p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/Sakthi21a34" target="_blank" class="social-link" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:sakthivel21a34@gmail.com" class="social-link" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:+917418790328" class="social-link" aria-label="Phone">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sakthivel S. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Certificate View Modal -->
+    <div id="certModal" class="cert-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle">Certificate Viewer</h3>
+                <div class="modal-actions">
+                    <span class="read-only-badge"><i class="fas fa-lock"></i> Read Only</span>
+                    <button class="close-modal" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <div class="protection-overlay"></div>
+                <!-- Content will be injected here -->
+            </div>
+            <div class="modal-footer">
+                <p><i class="fas fa-shield-alt"></i> Protected Document - Downloads and Printing are disabled</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Animation Modal -->
+    <div id="successModal" class="success-modal">
+        <div class="modal-overlay"></div>
+        <div class="success-container">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Message Sent!</h2>
+            <p>Thank you for reaching out. I'll get back to you very soon!</p>
+            <button class="btn btn-primary" onclick="closeSuccessModal()">Great!</button>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="admin-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container admin-login-container">
+            <div class="modal-header">
+                <h3>Admin Access</h3>
+                <button class="close-modal" onclick="closeAdminLogin()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body p-lg">
+                <div class="form-group">
+                    <label for="adminPassword">Enter Secret Password</label>
+                    <input type="password" id="adminPassword" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary w-full" id="loginAdminBtn">Access Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="adminDashboardModal" class="admin-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container admin-dashboard-container">
+            <div class="modal-header">
+                <h3>Contact Messages</h3>
+                <div class="modal-actions">
+                    <button class="btn-refresh" id="refreshMessages">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="close-modal" onclick="closeAdminDashboard()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="messagesList" class="messages-list">
+                    <!-- Messages will be loaded here -->
+                    <div class="loading-messages">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading messages...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secret Admin Trigger -->
+    <div class="admin-trigger" id="adminTrigger" title="Secret Admin Panel"></div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
